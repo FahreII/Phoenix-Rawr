@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Rawr</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <!DOCTYPE html>
+        <html lang="id">
+        
+        <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Sidebar</title>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="sidebar.css">
+        </head>
+            <aside id="sidebar">
+                <div class="sidebar-header">
+                    <button onclick="toggleSidebar()" class="sidebar-close-btn">&times;</button>
+                    <img src="asset/Phoenix Rawr.png" alt="Avatar" class="sidebar-avatar">
+                    <h3 class="sidebar-name">Phoenix Rawr</h3>
+                </div>
+        
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li>
+                            <a href="#home" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M3 10.5L12 3l9 7.5V21a1.5 1.5 0 01-1.5 1.5H15a1.5 1.5 0 01-1.5-1.5v-4.5h-3V21A1.5 1.5 0 019 22.5H4.5A1.5 1.5 0 013 21V10.5z" />
+                                </svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#about" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9z" />
+                                    <path d="M3.75 20.25a8.25 8.25 0 0116.5 0" />
+                                </svg>
+                                <span>About</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#events" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M3 6.75A2.25 2.25 0 015.25 4.5h5.19a2.25 2.25 0 011.59.66l1.12 1.12H18.75A2.25 2.25 0 0121 8.53v8.72A2.25 2.25 0 0118.75 19.5H5.25A2.25 2.25 0 013 17.25V6.75z" />
+                                </svg>
+                                <span>Events</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#team" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zm-10 8h8v-6H3v6z" />
+                                </svg>
+                                <span>Team</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#sponsor" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zm-10 8h8v-6H3v6z" />
+                                </svg>
+                                <span>Sponsor</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#contact" onclick="handleNavClick()">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-2.182a2.25 2.25 0 00-1.386-2.073l-2.76-1.104a2.25 2.25 0 00-2.61.72l-.86 1.147a12.05 12.05 0 01-5.32-5.32l1.147-.86a2.25 2.25 0 00.72-2.61l-1.104-2.76A2.25 2.25 0 006.432 2.25H4.25A2.25 2.25 0 002 4.5v2.25z" />
+                                </svg>
+                                <span>Contact</span>
+                            </a>
+                        </li>
+                    </ul>
+        
+                    <div class="sidebar-footer">
+                        <div class="sidebar-footer-inner">
+                            <p>COPYRIGHT © 2026<br>Phoenix Rawr Comunity,<br>Built by Seastone Studio</p>
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+        
+            <!-- ================= OPEN BUTTON ================= -->
+            <button id="openBtn" onclick="toggleSidebar()">☰</button>
+        
+            <script src="sidebar.js"></script>
+    </header>
+    
+    <main>
+        <section id="home">
+            Ini home
+        </section>
+
+        <section id="about">
+            about
+        </section>
+
+        <section id="events">
+            events
+        </section>
+
+        <section id="team">
+            team
+        </section>
+        
+        <section id="sponsor">
+            sponsore
+        </section>
+
+        <section id="contact">
+            contact
+        </section>
+
+        <script>
+            const sidebar = document.getElementById("sidebar");
+                const openBtn = document.getElementById("openBtn");
+                let isOpen = false;
+
+                function toggleSidebar() {
+                    isOpen = !isOpen;
+
+                    if (isOpen) {
+                        sidebar.classList.add("open");
+                        if (window.innerWidth >= 768) {
+                            openBtn.classList.add("hidden");
+                        }
+                    } else {
+                        sidebar.classList.remove("open");
+                        openBtn.classList.remove("hidden");
+                    }
+                }
+
+                function handleNavClick() {
+                    if (window.innerWidth < 768 && isOpen) {
+                        toggleSidebar();
+                    }
+                }
+
+                window.addEventListener("resize", () => {
+                    if (window.innerWidth >= 768 && isOpen) {
+                        openBtn.classList.add("hidden");
+                    } else {
+                        openBtn.classList.remove("hidden");
+                    }
+                });
+        </script>
+    </main>
+</body>
+</html>
